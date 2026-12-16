@@ -1,4 +1,11 @@
-# VortexScheduler
+# Vortex Scheduler
+
+Vortex Scheduler is an experimental C coroutine and worker-scheduling runtime. It explores bounded queues, worker threads, coroutine context management, and cooperative scheduling on POSIX-like systems.
+
+## Scope and limitations
+
+This is a low-level runtime prototype, not a production scheduler. Queue ownership, memory mapping, context switching, cancellation, shutdown, and cross-thread coroutine migration require platform-specific validation. Do not assume the runtime is lock-free, race-free, or safe for untrusted workloads solely from its design description.
+
 
 ## Architecture
 VortexScheduler is a zero-dependency, user-space M:N coroutine scheduler and runtime built in C11. It provides deterministic concurrency control, explicit execution policies, and granular task scheduling without relying on hidden black-box runtimes. The architecture maps M green threads (coroutines) across N operating system worker threads using a core pool model. Each worker thread runs an independent event loop that polls local work queues, executes tasks, interfaces with a non-blocking I/O multiplexer via epoll/kqueue abstractions, and participates in a lock-free work-stealing topology when local queues deplete.
